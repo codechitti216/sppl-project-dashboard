@@ -1,0 +1,19 @@
+version: '3.8'
+
+services:
+  sppl-dashboard:
+    build: .
+    ports:
+      - "5000:5000"
+    environment:
+      - FLASK_ENV=production
+    volumes:
+      - ./bd_daily_report.csv:/app/bd_daily_report.csv:ro
+      - ./individual_budget.csv:/app/individual_budget.csv:ro
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:5000/api/kpis"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
