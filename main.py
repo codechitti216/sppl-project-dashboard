@@ -32,7 +32,12 @@ USERS = {
 def load_project_data():
     """Load and process project data from CSV"""
     try:
-        df = pd.read_csv('bd_daily_report.csv')
+        # Try to load real data first, fallback to sample data
+        if os.path.exists('bd_daily_report.csv'):
+            df = pd.read_csv('bd_daily_report.csv')
+        else:
+            df = pd.read_csv('bd_daily_report_sample.csv')
+            print("Using sample data for demonstration")
         projects = []
         
         # Process active projects (rows 2-4)
@@ -96,6 +101,16 @@ def load_project_data():
 def load_budget_data():
     """Load and process budget data from CSV"""
     try:
+        # Try to load real budget data first, fallback to sample data
+        if os.path.exists('individual_budget.csv'):
+            budget_df = pd.read_csv('individual_budget.csv')
+            print("Using real budget data")
+            # Process real CSV data here if needed
+        else:
+            budget_df = pd.read_csv('individual_budget_sample.csv')
+            print("Using sample budget data for demonstration")
+            
+        # For now, use hardcoded data structure but can be adapted for CSV
         budget_items = [
             {'category': 'Travel & Conveyance', 'budgeted': 30000, 'actual': 25659, 'variance': -14.47},
             {'category': 'Legal Opinion', 'budgeted': 5000, 'actual': 0, 'variance': -100},

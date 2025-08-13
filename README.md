@@ -135,16 +135,23 @@ The application supports multiple deployment modes:
 - Budget variances
 - System notifications
 
-## 🗂️ Data Sources
+## 🗂️ Data Sources & Privacy
 
-### CSV Files Required
+### 🔒 Private Data (Your Real Data)
+- `bd_daily_report.csv` - Your actual project data (kept private)
+- `individual_budget.csv` - Your actual budget data (kept private)
 
-1. **bd_daily_report.csv** - Project data
-2. **individual_budget.csv** - Budget information
+### 📊 Public Demo Data (Repository Includes)
+- `bd_daily_report_sample.csv` - Anonymized sample data
+- `individual_budget_sample.csv` - Demo budget data
 
-### Data Format
+### 🛡️ Privacy Protection
+- **Real data files are gitignored** - never committed to repository
+- **App auto-detects** available data (real vs sample)
+- **Sample data used** for public deployments and demos
+- **Your sensitive information stays private**
 
-The application expects specific CSV formats. Sample files are included in the repository.
+📚 **See [DATA_PRIVACY.md](DATA_PRIVACY.md) for detailed privacy and security information.**
 
 ## 🔧 Customization
 

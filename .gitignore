@@ -64,3 +64,11 @@ logs/
 
 # Local development
 local_settings.py
+
+# Private data files (keep sensitive information local)
+bd_daily_report.csv
+individual_budget.csv
+
+# But include sample/demo versions
+!*_sample.csv
+!*_demo.csv
